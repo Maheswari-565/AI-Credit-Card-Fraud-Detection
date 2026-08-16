@@ -1,3 +1,11 @@
+## 🚀 Live Demo
+
+You can try the deployed application here:
+
+👉 [AI Credit Card Fraud Detection - Live Demo](https://ai-credit-card-fraud-detection-sob3.onrender.com)
+
+
+
 # AI Credit Card Fraud Detection & Financial Risk Analysis
 
 A production-grade, dual-engine AI financial security and fraud risk intelligence system powered by **FastAPI**, **TensorFlow/Keras**, and a **Cyber-FinTech Dashboard UI**.
@@ -274,3 +282,7 @@ Tests verify:
 - Schema validation, missing column detection, and non-numeric value handling.
 - Bulk CSV file parsing, batch prediction, and aggregation summary metrics.
 - REST API endpoints (`/health`, `/analyze`, `/analyze-csv`).
+
+
+
+
