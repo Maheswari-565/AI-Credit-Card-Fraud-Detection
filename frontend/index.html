@@ -1,0 +1,492 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AI Credit Card Fraud Detection & Financial Risk Analysis</title>
+  <meta name="description" content="Production-grade AI fraud detection dashboard combining Deep Neural Network and Autoencoder risk analysis for financial security.">
+  <link rel="stylesheet" href="/static/style.css">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%2306B6D4'><path d='M12 1L3 5v6c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V5l-9-4zm0 10.99h7c-.53 4.12-3.28 7.79-7 8.94V12H5V6.3l7-3.11v8.8z'/></svg>">
+</head>
+<body>
+
+  <!-- Top Navigation Header -->
+  <header class="header">
+    <div class="header-container">
+      <div class="logo-area">
+        <div class="logo-icon">
+          <svg viewBox="0 0 24 24">
+            <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-1 14.5v-9l6 4.5-6 4.5z"/>
+          </svg>
+        </div>
+        <div class="logo-text">
+          <h1>AI Credit Card Fraud Detection</h1>
+          <p>Financial Risk Analysis & Decision Engine</p>
+        </div>
+      </div>
+
+      <div class="header-status-pills">
+        <div class="status-pill" id="system-health-pill">
+          <span class="status-dot"></span>
+          <span id="system-health-text">Dual AI Engine: Active</span>
+        </div>
+        <div class="status-pill">
+          <span style="color: var(--accent-cyan); font-family: var(--font-mono);" id="current-time">UTC</span>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Content Wrapper -->
+  <main class="main-wrapper">
+
+    <!-- KPI Overview Cards -->
+    <section class="kpi-grid">
+      <div class="kpi-card">
+        <div class="kpi-header">
+          <span class="kpi-title">Transactions Analyzed</span>
+          <div class="kpi-icon-wrap" style="color: var(--accent-cyan);">
+            <svg width="20" height="20" fill="currentColor" viewBox="0 0 24 24"><path d="M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm-2 10H7v-2h10v2zm-4 4H7v-2h6v2zm4-8H7V7h10v2z"/></svg>
+          </div>
+        </div>
+        <div class="kpi-value" id="kpi-total-analyzed">0</div>
+        <div class="kpi-subtitle">Session Inferences</div>
+      </div>
+
+      <div class="kpi-card">
+        <div class="kpi-header">
+          <span class="kpi-title">Fraud Intercepted</span>
+          <div class="kpi-icon-wrap" style="color: var(--risk-critical);">
+            <svg width="20" height="20" fill="currentColor" viewBox="0 0 24 24"><path d="M12 1L3 5v6c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V5l-9-4zm-1 6h2v6h-2V7zm0 8h2v2h-2v-2z"/></svg>
+          </div>
+        </div>
+        <div class="kpi-value" id="kpi-fraud-detected" style="color: var(--risk-critical);">0</div>
+        <div class="kpi-subtitle" id="kpi-fraud-rate">0.0% Detection Rate</div>
+      </div>
+
+      <div class="kpi-card">
+        <div class="kpi-header">
+          <span class="kpi-title">Avg Financial Risk</span>
+          <div class="kpi-icon-wrap" style="color: var(--risk-medium);">
+            <svg width="20" height="20" fill="currentColor" viewBox="0 0 24 24"><path d="M3.5 18.49l6-6.01 4 4L22 6.92l-1.41-1.41-7.09 7.97-4-4L2 16.99z"/></svg>
+          </div>
+        </div>
+        <div class="kpi-value" id="kpi-avg-risk">0.0%</div>
+        <div class="kpi-subtitle">Hybrid Risk Index (0-100)</div>
+      </div>
+
+      <div class="kpi-card">
+        <div class="kpi-header">
+          <span class="kpi-title">AI Hybrid Engine</span>
+          <div class="kpi-icon-wrap" style="color: var(--risk-low);">
+            <svg width="20" height="20" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"/></svg>
+          </div>
+        </div>
+        <div class="kpi-value" style="font-size: 1.25rem; color: #34D399;">DNN + AE Ready</div>
+        <div class="kpi-subtitle">Weights: 70% Supervised / 30% Anomaly</div>
+      </div>
+    </section>
+
+    <!-- Navigation Tabs -->
+    <nav class="tabs-nav" aria-label="Main Navigation">
+      <button class="tab-btn active" data-tab="tab-single" id="btn-tab-single">
+        <svg width="18" height="18" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 15h-2v-6h2v6zm0-8h-2V7h2v2z"/></svg>
+        Single Transaction Analysis
+      </button>
+      <button class="tab-btn" data-tab="tab-bulk" id="btn-tab-bulk">
+        <svg width="18" height="18" fill="currentColor" viewBox="0 0 24 24"><path d="M19.35 10.04C18.67 6.59 15.64 4 12 4 9.11 4 6.6 5.64 5.35 8.04 2.34 8.36 0 10.91 0 14c0 3.31 2.69 6 6 6h13c2.76 0 5-2.24 5-5 0-2.64-2.05-4.78-4.65-4.96zM14 13v4h-4v-4H7l5-5 5 5h-3z"/></svg>
+        Bulk CSV Analysis
+      </button>
+      <button class="tab-btn" data-tab="tab-system" id="btn-tab-system">
+        <svg width="18" height="18" fill="currentColor" viewBox="0 0 24 24"><path d="M19.14 12.94c.04-.3.06-.61.06-.94 0-.32-.02-.64-.07-.94l2.03-1.58c.18-.14.23-.41.12-.61l-1.92-3.32c-.12-.22-.37-.29-.59-.22l-2.39.96c-.5-.38-1.03-.7-1.62-.94l-.36-2.54c-.04-.24-.24-.41-.48-.41h-3.84c-.24 0-.43.17-.47.41l-.36 2.54c-.59.24-1.13.57-1.62.94l-2.39-.96c-.22-.08-.47 0-.59.22L2.74 8.87c-.12.21-.08.47.12.61l2.03 1.58c-.05.3-.09.63-.09.94s.02.64.07.94l-2.03 1.58c-.18.14-.23.41-.12.61l1.92 3.32c.12.22.37.29.59.22l2.39-.96c.5.38 1.03.7 1.62.94l.36 2.54c.05.24.24.41.48.41h3.84c.24 0 .44-.17.47-.41l.36-2.54c.59-.24 1.13-.56 1.62-.94l2.39.96c.22.08.47 0 .59-.22l1.92-3.32c.12-.22.07-.47-.12-.61l-2.01-1.58zM12 15.6c-1.98 0-3.6-1.62-3.6-3.6s1.62-3.6 3.6-3.6 3.6 1.62 3.6 3.6-1.62 3.6-3.6 3.6z"/></svg>
+        AI Engine Architecture & Spec
+      </button>
+    </nav>
+
+    <!-- Tab 1: Single Transaction Analysis -->
+    <div class="tab-content active" id="tab-single">
+      <div class="analysis-grid">
+        
+        <!-- Left Column: Input Form -->
+        <div class="glass-panel">
+          <h2 class="panel-title">
+            <svg width="22" height="22" fill="var(--accent-cyan)" viewBox="0 0 24 24"><path d="M20 4H4c-1.11 0-1.99.89-1.99 2L2 18c0 1.11.89 2 2 2h16c1.11 0 2-.89 2-2V6c0-1.11-.89-2-2-2zm0 14H4v-6h16v6zm0-10H4V6h16v2z"/></svg>
+            Transaction Feature Input
+          </h2>
+          <p class="panel-description">Supply the 30 continuous financial features for neural network classification and autoencoder reconstruction.</p>
+
+          <!-- Preset Selection -->
+          <div class="presets-container">
+            <span class="preset-label">Quick Test Presets:</span>
+            <button type="button" class="preset-btn" id="preset-normal">Normal Legitimate Sample</button>
+            <button type="button" class="preset-btn btn-fraud" id="preset-fraud">High-Risk Fraud Sample</button>
+            <button type="button" class="preset-btn" id="preset-anomaly">Borderline Anomaly Sample</button>
+            <button type="button" class="preset-btn" id="preset-clear">Reset Form</button>
+          </div>
+
+          <form id="single-transaction-form">
+            <!-- Primary Meta Features -->
+            <div class="form-section-title">Primary Transaction Parameters</div>
+            <div class="primary-inputs-grid">
+              <div class="input-group">
+                <label for="feature-Time">Time (Seconds elapsed)</label>
+                <input type="number" step="any" id="feature-Time" name="Time" value="0.0" required>
+              </div>
+              <div class="input-group">
+                <label for="feature-Amount">Amount ($)</label>
+                <input type="number" step="any" id="feature-Amount" name="Amount" value="149.62" required>
+              </div>
+            </div>
+
+            <!-- PCA Latent Features V1 - V28 -->
+            <div class="form-section-title">PCA Latent Features (V1 - V28)</div>
+            <div class="features-grid" id="pca-features-grid">
+              <!-- Dynamically or statically injected inputs -->
+            </div>
+
+            <button type="submit" class="btn-primary" id="btn-analyze-single">
+              <span id="btn-analyze-text">Analyze Financial Risk</span>
+              <span id="btn-analyze-spinner" class="spinner" style="display: none;"></span>
+            </button>
+          </form>
+        </div>
+
+        <!-- Right Column: Live Analysis Result -->
+        <div class="result-box" id="single-result-panel">
+          <h2 class="panel-title">
+            <svg width="22" height="22" fill="var(--accent-cyan)" viewBox="0 0 24 24"><path d="M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm-7 2c1.66 0 3 1.34 3 3s-1.34 3-3 3-3-1.34-3-3 1.34-3 3-3zm6 12H6v-1.4c0-2 4-3.1 6-3.1s6 1.1 6 3.1V17z"/></svg>
+            Real-Time Risk Intelligence
+          </h2>
+
+          <!-- Main Status Banner -->
+          <div class="result-banner normal" id="result-banner">
+            <div class="banner-left">
+              <div class="banner-icon" id="banner-icon">
+                <svg width="24" height="24" fill="currentColor" viewBox="0 0 24 24"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg>
+              </div>
+              <div class="banner-text">
+                <h3 id="result-prediction-title">NORMAL TRANSACTION</h3>
+                <p id="result-prediction-desc">Verified legitimate pattern by dual AI engine.</p>
+              </div>
+            </div>
+            <div class="risk-badge badge-low" id="result-risk-badge">LOW RISK</div>
+          </div>
+
+          <!-- 4 Core Metrics Grid -->
+          <div class="score-metrics-grid">
+            <div class="score-metric-card">
+              <div class="metric-label">
+                <span>Fraud Probability (DNN)</span>
+                <small style="color: var(--accent-cyan);">Weight: 70%</small>
+              </div>
+              <div class="metric-value" id="res-fraud-prob">0.08%</div>
+              <div class="progress-bar-wrap">
+                <div class="progress-bar-fill fill-cyan" id="bar-fraud-prob" style="width: 1%;"></div>
+              </div>
+            </div>
+
+            <div class="score-metric-card">
+              <div class="metric-label">
+                <span>Anomaly Score (AE)</span>
+                <small style="color: var(--accent-purple);">Weight: 30%</small>
+              </div>
+              <div class="metric-value" id="res-anomaly-score">0.14%</div>
+              <div class="progress-bar-wrap">
+                <div class="progress-bar-fill fill-purple" id="bar-anomaly-score" style="width: 1%;"></div>
+              </div>
+            </div>
+
+            <div class="score-metric-card">
+              <div class="metric-label">
+                <span>Reconstruction MSE</span>
+                <small style="color: var(--text-muted);">Autoencoder</small>
+              </div>
+              <div class="metric-value" id="res-rec-error">0.00071</div>
+              <div class="progress-bar-wrap">
+                <div class="progress-bar-fill fill-amber" id="bar-rec-error" style="width: 5%;"></div>
+              </div>
+            </div>
+
+            <div class="score-metric-card">
+              <div class="metric-label">
+                <span>Hybrid Financial Risk</span>
+                <small style="color: #F87171;">Combined</small>
+              </div>
+              <div class="metric-value" id="res-hybrid-risk">0.10%</div>
+              <div class="progress-bar-wrap">
+                <div class="progress-bar-fill fill-red" id="bar-hybrid-risk" style="width: 1%;"></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Model Scoring Breakdown -->
+          <div class="engine-breakdown">
+            <h4>Hybrid Scoring Breakdown Formula</h4>
+            <div class="breakdown-row">
+              <span style="color: var(--text-secondary);">DNN Fraud Contribution (0.70 × Prob)</span>
+              <strong id="res-dnn-contrib" style="font-family: var(--font-mono); color: var(--accent-cyan);">0.06 pts</strong>
+            </div>
+            <div class="breakdown-row">
+              <span style="color: var(--text-secondary);">Autoencoder Anomaly Contribution (0.30 × Anomaly)</span>
+              <strong id="res-ae-contrib" style="font-family: var(--font-mono); color: var(--accent-purple);">0.04 pts</strong>
+            </div>
+            <div class="breakdown-row">
+              <span style="color: var(--text-primary); font-weight: 600;">Total Composite Financial Risk Score</span>
+              <strong id="res-total-points" style="font-family: var(--font-mono); color: #38BDF8;">0.10 / 100</strong>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </div>
+
+    <!-- Tab 2: Bulk CSV Analysis -->
+    <div class="tab-content" id="tab-bulk">
+      <div class="glass-panel">
+        <h2 class="panel-title">
+          <svg width="22" height="22" fill="var(--accent-cyan)" viewBox="0 0 24 24"><path d="M14 2H6c-1.1 0-1.99.9-1.99 2L4 20c0 1.1.89 2 1.99 2H18c1.1 0 2-.9 2-2V8l-6-6zm2 16H8v-2h8v2zm0-4H8v-2h8v2zm-3-5V3.5L18.5 9H13z"/></svg>
+          Bulk Batch Transaction Processing
+        </h2>
+        <p class="panel-description">Upload a CSV file containing transactions with the required 30 features to execute vectorized high-throughput inference.</p>
+
+        <!-- Dropzone -->
+        <div class="csv-upload-area" id="csv-dropzone">
+          <input type="file" id="csv-file-input" accept=".csv" style="display: none;">
+          <div class="upload-icon">
+            <svg width="32" height="32" fill="currentColor" viewBox="0 0 24 24"><path d="M19.35 10.04C18.67 6.59 15.64 4 12 4 9.11 4 6.6 5.64 5.35 8.04 2.34 8.36 0 10.91 0 14c0 3.31 2.69 6 6 6h13c2.76 0 5-2.24 5-5 0-2.64-2.05-4.78-4.65-4.96zM14 13v4h-4v-4H7l5-5 5 5h-3z"/></svg>
+          </div>
+          <div class="upload-text">
+            <h3 id="dropzone-title">Click to Browse or Drag & Drop CSV File</h3>
+            <p id="dropzone-subtitle">Accepts standard .csv containing Time, V1-V28, and Amount</p>
+          </div>
+
+          <div class="sample-csv-links">
+            <span style="font-size: 0.78rem; color: var(--text-secondary); align-self: center;">Quick test sample datasets:</span>
+            <button type="button" class="sample-link" id="load-sample-legit">Load Legitimate Sample CSV</button>
+            <button type="button" class="sample-link" id="load-sample-fraud">Load Fraud Sample CSV</button>
+          </div>
+        </div>
+
+        <!-- Selected File Status & Process Button -->
+        <div id="csv-action-bar" style="display: none; margin-top: 1.25rem; display: flex; justify-content: space-between; align-items: center; background: rgba(9, 16, 31, 0.7); padding: 1rem; border-radius: var(--border-radius-md); border: 1px solid var(--border-subtle);">
+          <div>
+            <strong id="selected-file-name" style="font-family: var(--font-mono); color: var(--accent-cyan);">dataset.csv</strong>
+            <span id="selected-file-size" style="font-size: 0.78rem; color: var(--text-muted); margin-left: 0.5rem;">(12 KB)</span>
+          </div>
+          <button type="button" class="btn-primary" style="width: auto; padding: 0.65rem 1.5rem;" id="btn-process-csv">
+            <span>Execute Batch Inference</span>
+            <span class="spinner" id="csv-spinner" style="display: none;"></span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Bulk Results Container -->
+      <div id="bulk-results-section" style="display: none;">
+        <!-- Batch Summary Banner -->
+        <div class="glass-panel">
+          <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.25rem; flex-wrap: wrap; gap: 1rem;">
+            <div>
+              <h3 class="panel-title" style="margin-bottom: 0.2rem;">Batch Inference Summary</h3>
+              <p class="panel-description" style="margin-bottom: 0;" id="batch-meta-info">File: test.csv | Total Records: 100</p>
+            </div>
+            <button type="button" class="btn-secondary" id="btn-export-csv">
+              <svg width="16" height="16" fill="currentColor" viewBox="0 0 24 24"><path d="M19 9h-4V3H9v6H5l7 7 7-7zM5 18v2h14v-2H5z"/></svg>
+              Download Analyzed CSV
+            </button>
+          </div>
+
+          <div class="kpi-grid" style="margin-bottom: 1.25rem;">
+            <div class="kpi-card">
+              <div class="kpi-header"><span class="kpi-title">Total Processed</span></div>
+              <div class="kpi-value" id="batch-total">0</div>
+              <div class="kpi-subtitle">Transactions</div>
+            </div>
+            <div class="kpi-card">
+              <div class="kpi-header"><span class="kpi-title">Fraud Detected</span></div>
+              <div class="kpi-value" id="batch-fraud-count" style="color: var(--risk-critical);">0</div>
+              <div class="kpi-subtitle" id="batch-fraud-rate">0% of total</div>
+            </div>
+            <div class="kpi-card">
+              <div class="kpi-header"><span class="kpi-title">Avg Anomaly Score</span></div>
+              <div class="kpi-value" id="batch-avg-anomaly" style="color: var(--accent-purple);">0.0%</div>
+              <div class="kpi-subtitle">Autoencoder Reconstruction</div>
+            </div>
+            <div class="kpi-card">
+              <div class="kpi-header"><span class="kpi-title">Avg Hybrid Risk</span></div>
+              <div class="kpi-value" id="batch-avg-hybrid" style="color: var(--accent-cyan);">0.0%</div>
+              <div class="kpi-subtitle">Composite Score</div>
+            </div>
+          </div>
+
+          <!-- Risk Breakdown Progress Bar -->
+          <div style="background: rgba(9, 15, 28, 0.8); border: 1px solid var(--border-subtle); padding: 1rem; border-radius: var(--border-radius-md); margin-bottom: 1.5rem;">
+            <div style="display: flex; justify-content: space-between; font-size: 0.82rem; margin-bottom: 0.5rem;">
+              <span><strong>Risk Level Distribution:</strong></span>
+              <span id="risk-breakdown-legend" style="color: var(--text-secondary); font-family: var(--font-mono);">LOW: 0 | MED: 0 | HIGH: 0 | CRIT: 0</span>
+            </div>
+            <div style="height: 10px; border-radius: 5px; overflow: hidden; display: flex; background: rgba(255,255,255,0.05);" id="risk-breakdown-bar">
+              <div style="background: var(--risk-low); width: 25%;" title="Low"></div>
+              <div style="background: var(--risk-medium); width: 25%;" title="Medium"></div>
+              <div style="background: var(--risk-high); width: 25%;" title="High"></div>
+              <div style="background: var(--risk-critical); width: 25%;" title="Critical"></div>
+            </div>
+          </div>
+
+          <!-- Filter & Search Controls -->
+          <div class="table-controls">
+            <input type="text" id="table-search" class="search-input" placeholder="Search by Row #, Amount, or Score...">
+            <div style="display: flex; gap: 0.75rem;">
+              <select id="table-filter-risk" class="filter-select">
+                <option value="ALL">All Risk Levels</option>
+                <option value="LOW">Low Risk</option>
+                <option value="MEDIUM">Medium Risk</option>
+                <option value="HIGH">High Risk</option>
+                <option value="CRITICAL">Critical Risk</option>
+                <option value="FRAUD_ONLY">Fraud Only</option>
+              </select>
+              <select id="table-page-size" class="filter-select">
+                <option value="10">10 per page</option>
+                <option value="25" selected>25 per page</option>
+                <option value="50">50 per page</option>
+                <option value="100">100 per page</option>
+              </select>
+            </div>
+          </div>
+
+          <!-- Table -->
+          <div class="table-responsive">
+            <table class="data-table" id="batch-results-table">
+              <thead>
+                <tr>
+                  <th>#</th>
+                  <th>Time</th>
+                  <th>Amount</th>
+                  <th>DNN Fraud %</th>
+                  <th>Autoencoder Anomaly</th>
+                  <th>Reconstruction MSE</th>
+                  <th>Hybrid Risk Score</th>
+                  <th>Risk Level</th>
+                  <th>AI Decision</th>
+                </tr>
+              </thead>
+              <tbody id="batch-table-body">
+                <!-- Rows injected by JavaScript -->
+              </tbody>
+            </table>
+          </div>
+
+          <!-- Pagination -->
+          <div class="pagination">
+            <span id="page-info">Showing 0 of 0 records</span>
+            <div class="page-controls">
+              <button type="button" class="page-btn" id="btn-prev-page" disabled>Previous</button>
+              <button type="button" class="page-btn" id="btn-next-page" disabled>Next</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Tab 3: System Spec & Architecture -->
+    <div class="tab-content" id="tab-system">
+      <div class="glass-panel">
+        <h2 class="panel-title">
+          <svg width="22" height="22" fill="var(--accent-cyan)" viewBox="0 0 24 24"><path d="M12 3L1 9l4 2.18v6L12 21l7-3.82v-6l2-1.09V17h2V9L12 3zm6.82 6L12 12.72 5.18 9 12 5.28 18.82 9zM17 15.99l-5 2.73-5-2.73v-3.72L12 15l5-2.73v3.72z"/></svg>
+          AI Engine Architecture & Methodology
+        </h2>
+        <p class="panel-description">Detailed overview of the pre-trained Deep Neural Network and Autoencoder ensemble pipeline.</p>
+
+        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; margin-bottom: 2rem;">
+          <div style="background: rgba(9, 15, 28, 0.7); border: 1px solid var(--border-subtle); padding: 1.5rem; border-radius: var(--border-radius-lg);">
+            <h3 style="color: var(--accent-cyan); font-size: 1.05rem; margin-bottom: 0.75rem; display: flex; align-items: center; gap: 0.5rem;">
+              <span style="display: inline-block; width: 10px; height: 10px; background: var(--accent-cyan); border-radius: 50%;"></span>
+              1. Supervised Deep Neural Network (DNN)
+            </h3>
+            <p style="font-size: 0.84rem; color: var(--text-secondary); margin-bottom: 1rem;">
+              Trained to maximize PR-AUC on imbalanced transaction data. Outputs a calibrated probability of fraud between 0.0 and 1.0.
+            </p>
+            <ul style="font-size: 0.8rem; color: var(--text-secondary); line-height: 1.8; list-style-position: inside;">
+              <li><strong>Decision Threshold:</strong> 0.50 (50%)</li>
+              <li><strong>Weight in Hybrid Score:</strong> 70% (0.70)</li>
+              <li><strong>Input Dimensionality:</strong> 30 features</li>
+              <li><strong>Target:</strong> Binary Classification (0: Legitimate, 1: Fraudulent)</li>
+            </ul>
+          </div>
+
+          <div style="background: rgba(9, 15, 28, 0.7); border: 1px solid var(--border-subtle); padding: 1.5rem; border-radius: var(--border-radius-lg);">
+            <h3 style="color: var(--accent-purple); font-size: 1.05rem; margin-bottom: 0.75rem; display: flex; align-items: center; gap: 0.5rem;">
+              <span style="display: inline-block; width: 10px; height: 10px; background: var(--accent-purple); border-radius: 50%;"></span>
+              2. Unsupervised Autoencoder (Anomaly Detection)
+            </h3>
+            <p style="font-size: 0.84rem; color: var(--text-secondary); margin-bottom: 1rem;">
+              Trained exclusively on legitimate non-fraudulent transactions to learn normal behavioral distributions and detect zero-day anomalies through reconstruction error.
+            </p>
+            <ul style="font-size: 0.8rem; color: var(--text-secondary); line-height: 1.8; list-style-position: inside;">
+              <li><strong>Reconstruction Metric:</strong> Mean Squared Error (MSE)</li>
+              <li><strong>Anomaly Reference MSE:</strong> 0.5082495</li>
+              <li><strong>Weight in Hybrid Score:</strong> 30% (0.30)</li>
+              <li><strong>Normalization:</strong> Anomaly Score = min(100, (MSE / Reference) × 100)</li>
+            </ul>
+          </div>
+        </div>
+
+        <div style="background: rgba(9, 15, 28, 0.7); border: 1px solid var(--border-subtle); padding: 1.5rem; border-radius: var(--border-radius-lg);">
+          <h3 style="color: var(--text-primary); font-size: 1.05rem; margin-bottom: 0.75rem;">
+            Risk Category Thresholds & AI Policy Actions
+          </h3>
+          <div class="table-responsive">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>Risk Level</th>
+                  <th>Hybrid Risk Range</th>
+                  <th>AI Decision Policy</th>
+                  <th>Description</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><span class="risk-badge badge-low">LOW</span></td>
+                  <td style="font-family: var(--font-mono);">0.00 – 24.99%</td>
+                  <td style="color: var(--risk-low); font-weight: 600;">ALLOW / PASS</td>
+                  <td>Standard transaction matching established legitimate baseline.</td>
+                </tr>
+                <tr>
+                  <td><span class="risk-badge badge-medium">MEDIUM</span></td>
+                  <td style="font-family: var(--font-mono);">25.00 – 49.99%</td>
+                  <td style="color: var(--risk-medium); font-weight: 600;">STEP-UP AUTH (2FA)</td>
+                  <td>Elevated anomaly or moderate risk; trigger OTP / Biometric verification.</td>
+                </tr>
+                <tr>
+                  <td><span class="risk-badge badge-high">HIGH</span></td>
+                  <td style="font-family: var(--font-mono);">50.00 – 74.99%</td>
+                  <td style="color: var(--risk-high); font-weight: 600;">MANUAL REVIEW / HOLD</td>
+                  <td>High fraud probability or severe behavioral distortion; flag for analyst.</td>
+                </tr>
+                <tr>
+                  <td><span class="risk-badge badge-critical">CRITICAL</span></td>
+                  <td style="font-family: var(--font-mono);">75.00 – 100.00%</td>
+                  <td style="color: var(--risk-critical); font-weight: 600;">BLOCK & FREEZE</td>
+                  <td>Critical fraud indicators; immediate transaction decline and card freeze.</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+  </main>
+
+  <!-- Toast Notification System -->
+  <div class="toast-container" id="toast-container"></div>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <p>FraudShield AI Financial Risk Intelligence System &bull; Powered by TensorFlow & FastAPI &bull; Production CPU Inference Engine</p>
+  </footer>
+
+  <script src="/static/script.js"></script>
+</body>
+</html>
